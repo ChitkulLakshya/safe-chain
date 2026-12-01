@@ -111,12 +111,13 @@ export async function main(args) {
     }
 
     if (proxy.hasSuppressedVersions()) {
-      ui.writeInformation(
+      // stderr, so this never ends up in the wrapped command's output (#739).
+      ui.writeNotice(
         `${chalk.yellow(
           "ℹ",
         )} Safe-chain: Some package versions were suppressed during package metadata resolution due to minimum package age.`,
       );
-      ui.writeInformation(
+      ui.writeNotice(
         `  To disable this check, use: ${chalk.cyan(
           "--safe-chain-skip-minimum-package-age",
         )}`,

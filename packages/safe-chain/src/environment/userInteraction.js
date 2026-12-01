@@ -44,6 +44,23 @@ function writeInformation(message, ...optionalParams) {
 }
 
 /**
+ * Information about safe-chain itself, printed while it wraps another
+ * command. It goes to stderr so it never mixes into the wrapped command's
+ * stdout, for example when that output is redirected to a file.
+ *
+ * @param {string} message
+ * @param {...any} optionalParams
+ * @returns {void}
+ */
+function writeNotice(message, ...optionalParams) {
+  writeToLogFile("info", message, ...optionalParams);
+
+  if (isSilentMode()) return;
+
+  writeOrBuffer(() => console.error(message, ...optionalParams));
+}
+
+/**
  * @param {string} message
  * @param {...any} optionalParams
  * @returns {void}
@@ -135,6 +152,7 @@ function writeBufferedLogsAndStopBuffering() {
 export const ui = {
   writeVerbose,
   writeInformation,
+  writeNotice,
   writeWarning,
   writeWarningToConsole,
   writeError,
